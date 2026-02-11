@@ -1,0 +1,12 @@
+semgrep:
+  image: semgrep/semgrep
+  script: semgrep ci
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "web"  # allow triggering a scan manually from the gitlab UI
+  - if: $CI_MERGE_REQUEST_IID  # scan on merge request events
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH  # scan on push events to default branch
+  variables:
+    
+    SEMGREP_APP_TOKEN: af0121c8c4fe2cc2d124d617b173729ebaa7df5d109d48fc1acefd8f9b9f42e9
+    # To configure MR comments on gitlab.com, see https://semgrep.dev/docs/semgrep-cloud-platform/gitlab-mr-comments/#steps-to-set-up-mr-comments
+    # GITLAB_TOKEN: $PAT
